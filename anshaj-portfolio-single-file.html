@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anshaj Sable | Engineer &amp; Builder</title>
+  <meta name="description" content="Portfolio of Anshaj Sable: LinkedIn, GitHub, LeetCode, live projects, competitive programming, ML work and contact.">
+  <meta name="theme-color" content="#09090B">
+  <!-- TODO: after deploying, add og:url and an og:image (assets/img/og.jpg, 1200x630) -->
+  <meta property="og:title" content="Anshaj Sable | Engineer &amp; Builder">
+  <meta property="og:description" content="A 3D scroll portfolio: code, problem solving and shipped projects.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090B'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23BEF264' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+:root{
+  --bg:#09090B; --fg:#FAFAFA; --muted:#A1A1AA; --lime:#BEF264;
+  --surface:#111113; --line:#27272A;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --head:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--lime);
+  transform:scaleX(0);transform-origin:0 50%;z-index:60}
+
+/* header: solid, sharp, NO blur */
+.site-header{position:fixed;inset:0 0 auto 0;height:64px;z-index:50;display:flex;align-items:center;
+  justify-content:space-between;padding:0 clamp(16px,4vw,48px);background:var(--bg);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--head);font-weight:700;letter-spacing:.14em;font-size:.85rem;white-space:nowrap}
+.nav{display:flex;gap:clamp(12px,2.4vw,32px);font-size:.85rem;color:var(--muted)}
+.nav a{transition:color .2s}.nav a:hover{color:var(--lime)}
+@media (max-width:560px){.nav a:not(:last-child){display:none}}
+
+.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;z-index:0;pointer-events:none;display:none}
+.bg-video.on{display:block}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:96px clamp(16px,4vw,48px) 64px;overflow:hidden;z-index:1}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1600px;text-align:center}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--lime);margin-bottom:clamp(14px,2vw,28px);
+  opacity:0;animation:fade 1s ease .5s forwards}
+.name-mask{overflow:hidden;width:100%;padding:.06em 0}
+/* SINGLE LINE RULE: nowrap + fluid size + JS fit as a safety net */
+.name{display:inline-block;white-space:nowrap;font-family:var(--head);font-weight:700;line-height:1.02;
+  letter-spacing:-.02em;font-size:clamp(1.5rem,9vw,11rem);color:var(--fg);
+  transform:translateY(105%);animation:rise 1.3s var(--ease) .15s forwards}
+.sub{margin:clamp(16px,2.4vw,32px) auto 0;color:var(--muted);max-width:560px;font-size:clamp(.95rem,1.4vw,1.15rem);
+  opacity:0;animation:fade 1s ease .9s forwards}
+.scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(28px,5vw,64px);
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fade 1s ease 1.3s forwards}
+.scroll-cue i{width:1px;height:44px;background:linear-gradient(var(--lime),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes rise{to{transform:translateY(0)}}
+@keyframes fade{to{opacity:1}}
+@keyframes cue{0%,100%{transform:scaleY(.5);transform-origin:top}50%{transform:scaleY(1)}}
+
+/* abstract CSS 3D depth (no libraries) */
+.scene{position:absolute;inset:0;perspective:1100px;z-index:1;pointer-events:none}
+.ring{position:absolute;left:50%;top:48%;border-radius:50%;border:1px solid rgba(190,242,100,.5);
+  box-shadow:0 0 40px rgba(190,242,100,.08),inset 0 0 40px rgba(190,242,100,.05);transform-style:preserve-3d}
+.ring--a{width:min(78vmin,760px);aspect-ratio:1;animation:spinA 26s linear infinite}
+.ring--b{width:min(58vmin,560px);aspect-ratio:1;border-color:rgba(250,250,250,.16);animation:spinB 34s linear infinite}
+.ring--c{width:min(96vmin,940px);aspect-ratio:1;border-color:rgba(190,242,100,.18);animation:spinC 44s linear infinite}
+@keyframes spinA{from{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg)}}
+@keyframes spinB{from{transform:translate(-50%,-50%) rotateY(68deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateY(68deg) rotateZ(-360deg)}}
+@keyframes spinC{from{transform:translate(-50%,-50%) rotateX(80deg) rotateY(18deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(80deg) rotateY(18deg) rotateZ(360deg)}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(190,242,100,.07),transparent)}
+
+/* cards */
+.links{position:relative;z-index:1;padding:clamp(32px,6vw,96px) clamp(16px,4vw,48px) clamp(64px,10vw,140px);overflow-x:clip}
+.links-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,5vw,64px)}
+.card{width:min(100%,720px);background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(22px,3.2vw,40px);transition:border-color .3s}
+.card:hover{border-color:rgba(190,242,100,.55)}
+.card[data-side="left"]{align-self:flex-start}
+.card[data-side="right"]{align-self:flex-end}
+.card.is-placeholder{border-style:dashed}
+
+/* alternating rotational upward entrance (settles to 0deg) */
+.js .card{opacity:0;will-change:transform,opacity;
+  transition:transform 1.15s var(--ease),opacity .9s ease,border-color .3s}
+.js .card[data-side="left"]{transform:translate3d(-14vw,22vh,0) rotate(-9deg);transform-origin:0% 100%}
+.js .card[data-side="right"]{transform:translate3d(14vw,22vh,0) rotate(9deg);transform-origin:100% 100%}
+.js .card.is-in{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}
+
+.card-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}
+.num{font-family:var(--head);font-weight:700;font-size:.85rem;letter-spacing:.2em;color:var(--lime)}
+.kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.card h2{font-family:var(--head);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}
+.card p.desc{color:var(--muted);margin-bottom:18px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.78rem;color:var(--fg)}
+.chip b{color:var(--lime);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:.88rem;
+  border:1px solid var(--lime);background:var(--lime);color:#09090B;cursor:pointer;font-family:inherit;
+  transition:transform .2s var(--ease),background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn.is-copied{background:var(--fg);border-color:var(--fg);color:#09090B}
+.proj{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.proj:first-child{border-top:0}
+.proj strong{font-family:var(--head)}
+.email-row{font-family:var(--head);font-size:clamp(1rem,2.4vw,1.4rem);margin-bottom:16px;word-break:break-all}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.noscript{color:var(--muted);text-align:center}
+
+.site-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;padding:28px clamp(16px,4vw,48px);
+  border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.site-footer a:hover{color:var(--lime)}
+
+@media (max-width:640px){
+  .card{width:100%}
+  .js .card[data-side="left"]{transform:translate3d(-10vw,16vh,0) rotate(-7deg)}
+  .js .card[data-side="right"]{transform:translate3d(10vw,16vh,0) rotate(7deg)}
+}
+
+/* reduced motion: no tilt, no travel, no spin */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .card,.js .card[data-side]{opacity:1;transform:none;transition:none}
+  .ring,.scroll-cue i{animation:none}
+  .name{animation:none;transform:none}
+  .eyebrow,.sub,.scroll-cue{animation:none;opacity:1}
+}
+
+</style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <video class="bg-video" id="bgVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Anshaj Sable, back to top">ANSHAJ SABLE</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#card-linkedin">LinkedIn</a>
+      <a href="#card-github">GitHub</a>
+      <a href="#card-leetcode">LeetCode</a>
+      <a href="#card-email">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroName">
+      <div class="scene" aria-hidden="true">
+        <span class="ring ring--a"></span>
+        <span class="ring ring--b"></span>
+        <span class="ring ring--c"></span>
+        <span class="floor"></span>
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow" id="tagline">Engineer / Builder / Problem solver</p>
+        <div class="name-mask"><h1 id="heroName" class="name">ANSHAJ SABLE</h1></div>
+        <p class="sub" id="subline">Code, algorithms and shipped projects, all in one place.</p>
+        <a class="scroll-cue" href="#links"><span>Scroll</span><i aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <section class="links" id="links" aria-label="Profiles and projects">
+      <div class="links-inner" id="cards"></div>
+      <noscript><p class="noscript">Please enable JavaScript to see the profile cards.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footerText">ANSHAJ SABLE</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script>
+/* ==========================================================
+   EDIT ONLY THIS FILE to plug in your links.
+   Anything containing "YOUR_" is treated as a placeholder:
+   the card shows a dashed outline and the console lists what is missing.
+   ========================================================== */
+window.SITE_CONFIG = {
+  name: "ANSHAJ SABLE",
+  tagline: "Engineer / Builder / Problem solver",
+  subline: "Code, algorithms and shipped projects, all in one place.",
+
+  /* Optional looping background video (mp4/webm in assets/video). Leave "" to disable. */
+  bgVideo: "",            // e.g. "assets/video/bg.mp4"
+
+  email: "YOUR_EMAIL@example.com",
+
+  links: {
+    linkedin:  "https://www.linkedin.com/in/anshaj-sable-5b50b432a/",
+    github:    "https://github.com/Anshajking17",
+    githubUser:"Anshajking17",
+    leetcode:  "https://leetcode.com/u/YOUR_LEETCODE_USERNAME/",
+    codeforces:"https://codeforces.com/profile/YOUR_CODEFORCES_HANDLE",
+    codechef:  "https://www.codechef.com/users/YOUR_CODECHEF_HANDLE",
+    gfg:       "https://www.geeksforgeeks.org/user/YOUR_GFG_HANDLE/",
+    kaggle:    "https://www.kaggle.com/YOUR_KAGGLE_USERNAME",
+    huggingface:"https://huggingface.co/YOUR_HF_USERNAME",
+    x:         "https://x.com/YOUR_X_HANDLE",
+    instagram: "https://www.instagram.com/YOUR_INSTAGRAM_HANDLE/"
+  },
+
+  /* Item 4: live demos (Netlify / Vercel) and their repos */
+  projects: [
+    { name: "Project One", demo: "https://YOUR_PROJECT_ONE.netlify.app", repo: "https://github.com/Anshajking17/YOUR_REPO_ONE" },
+    { name: "Project Two", demo: "https://YOUR_PROJECT_TWO.vercel.app",  repo: "https://github.com/Anshajking17/YOUR_REPO_TWO" }
+  ]
+};
+
+</script>
+  <script>
+(function () {
+  "use strict";
+  var C = window.SITE_CONFIG;
+  if (!C) { console.error("js/config.js is missing"); return; }
+  var L = C.links, missing = [];
+
+  function isPlaceholder(v) { return typeof v === "string" && v.indexOf("YOUR_") !== -1; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function link(label, href, ghost) {
+    var a = el("a", "btn" + (ghost ? " btn--ghost" : ""), label);
+    if (isPlaceholder(href)) { missing.push(label + " -> " + href); a.title = "Set this URL in js/config.js"; }
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  /* Card copy lives here; URLs live in config.js */
+  var cards = [
+    { id: "linkedin", title: "LinkedIn", kicker: "Professional network",
+      desc: "My background, skills and the people I build with.",
+      links: [["View profile", L.linkedin]] },
+    { id: "github", title: "GitHub", kicker: "Code and builds",
+      desc: "Repositories, experiments and AI builds. Live stats load below when available.",
+      links: [["Open GitHub", L.github]], stats: "github" },
+    { id: "leetcode", title: "LeetCode", kicker: "DSA and consistency",
+      desc: "Problem solving practice: data structures, algorithms and daily consistency.",
+      links: [["View profile", L.leetcode]] },
+    { id: "demos", title: "Live Project Demos", kicker: "Shipped work",
+      desc: "Deployed projects you can open right now, each with its source code.",
+      projects: C.projects },
+    { id: "cp", title: "Competitive Programming", kicker: "Speed and precision",
+      desc: "Contest practice across the major platforms.",
+      links: [["Codeforces", L.codeforces], ["CodeChef", L.codechef], ["GeeksforGeeks", L.gfg]], ghostAll: true },
+    { id: "ml", title: "Kaggle / Hugging Face", kicker: "Data and models",
+      desc: "Notebooks, datasets and models from my machine learning work.",
+      links: [["Kaggle", L.kaggle], ["Hugging Face", L.huggingface]], ghostAll: true },
+    { id: "social", title: "X / Instagram", kicker: "Updates",
+      desc: "Build-in-public notes and what I am working on.",
+      links: [["X (Twitter)", L.x], ["Instagram", L.instagram]], ghostAll: true },
+    { id: "email", title: "Say hello", kicker: "Direct email", email: true,
+      desc: "Open to projects, internships and good conversations." }
+  ];
+
+  var root = document.getElementById("cards");
+  var liveBox = null;
+
+  cards.forEach(function (c, i) {
+    var side = i % 2 === 0 ? "left" : "right";   // items 1,3,5,7 = left | 2,4,6,8 = right
+    var art = el("article", "card"); art.id = "card-" + c.id; art.dataset.side = side;
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "num", String(i + 1).padStart(2, "0")));
+    top.appendChild(el("span", "kicker", c.kicker));
+    art.appendChild(top);
+    art.appendChild(el("h2", null, c.title));
+    art.appendChild(el("p", "desc", c.desc));
+
+    if (c.stats === "github") { liveBox = el("div", "chips"); liveBox.setAttribute("aria-live", "polite"); art.appendChild(liveBox); }
+
+    var allPlaceholder = true;
+    if (c.projects) {
+      var wrap = el("div");
+      c.projects.forEach(function (p) {
+        var row = el("div", "proj"); row.appendChild(el("strong", null, p.name));
+        var acts = el("div", "actions");
+        acts.appendChild(link("Live Demo", p.demo, false)); acts.appendChild(link("Repo", p.repo, true));
+        row.appendChild(acts); wrap.appendChild(row);
+        if (!isPlaceholder(p.demo) && !isPlaceholder(p.repo)) allPlaceholder = false;
+      });
+      art.appendChild(wrap);
+    } else if (c.email) {
+      var mail = C.email;
+      art.appendChild(el("p", "email-row", mail));
+      var acts2 = el("div", "actions");
+      var copy = el("button", "btn", "Copy Email"); copy.type = "button";
+      var status = el("span", "sr-only"); status.setAttribute("aria-live", "polite");
+      copy.addEventListener("click", function () {
+        copyText(mail, function (ok) {
+          if (!ok) return;
+          copy.textContent = "Copied!"; copy.classList.add("is-copied"); status.textContent = "Email copied to clipboard";
+          setTimeout(function () { copy.textContent = "Copy Email"; copy.classList.remove("is-copied"); status.textContent = ""; }, 1800);
+        });
+      });
+      var send = el("a", "btn btn--ghost", "Send Email"); send.href = "mailto:" + mail;
+      acts2.appendChild(copy); acts2.appendChild(send); acts2.appendChild(status); art.appendChild(acts2);
+      if (isPlaceholder(mail)) { missing.push("email -> " + mail); } else { allPlaceholder = false; }
+    } else {
+      var acts3 = el("div", "actions");
+      c.links.forEach(function (l) { acts3.appendChild(link(l[0], l[1], c.ghostAll)); if (!isPlaceholder(l[1])) allPlaceholder = false; });
+      art.appendChild(acts3);
+    }
+    if (allPlaceholder) art.classList.add("is-placeholder");
+    root.appendChild(art);
+  });
+
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(t); done(ok);
+    }
+  }
+
+  /* Entrance animation: IntersectionObserver adds .is-in (CSS does the rotate + travel) */
+  var cardEls = document.querySelectorAll(".card");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    cardEls.forEach(function (c) { io.observe(c); });
+  } else { cardEls.forEach(function (c) { c.classList.add("is-in"); }); }
+
+  /* Hero text + single-line fit safety net */
+  var name = document.getElementById("heroName");
+  name.textContent = C.name;
+  document.getElementById("tagline").textContent = C.tagline;
+  document.getElementById("subline").textContent = C.subline;
+  document.getElementById("footerText").textContent = "\u00A9 " + new Date().getFullYear() + " " + C.name;
+  function fit() {
+    name.style.fontSize = "";
+    var box = name.parentElement, size = parseFloat(getComputedStyle(name).fontSize);
+    while (name.offsetWidth > box.clientWidth && size > 12) { size -= 1; name.style.fontSize = size + "px"; }
+  }
+  fit(); window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  /* Scroll progress hairline */
+  var bar = document.getElementById("progress"), tick = false;
+  function onScroll() {
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")"; tick = false;
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* Optional background video */
+  if (C.bgVideo && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var v = document.getElementById("bgVideo"); v.src = C.bgVideo; v.classList.add("on");
+    v.play().catch(function () {});
+  }
+
+  /* Live GitHub stats (public API, silent fallback) */
+  if (liveBox && L.githubUser) {
+    fetch("https://api.github.com/users/" + encodeURIComponent(L.githubUser))
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        [["Repos", d.public_repos], ["Followers", d.followers], ["Following", d.following]].forEach(function (s) {
+          var chip = el("span", "chip"); chip.appendChild(el("b", null, String(s[1])));
+          chip.appendChild(document.createTextNode(" " + s[0])); liveBox.appendChild(chip);
+        });
+      }).catch(function () { liveBox.remove(); });
+  }
+
+  if (missing.length) console.info("Placeholders still to fill in js/config.js:\n - " + missing.join("\n - "));
+})();
+
+</script>
+</body>
+</html>
